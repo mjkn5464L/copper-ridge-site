@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142129">
+  <title>Copper Ridge Analytics | Manufacturing Data & Operational Insights</title>
+  <meta name="description" content="Turn disconnected manufacturing data into reliable answers. Copper Ridge Analytics helps manufacturers improve production, labor and operational visibility using their existing systems.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="Copper Ridge Analytics | Faster Answers. Better Decisions.">
+  <meta property="og:description" content="Know what's happening across your manufacturing operation. Reliable reporting and operational insights—without an expensive system overhaul.">
+  <meta property="og:image" content="https://copperridgeanalytics.com/assets/og-image.png">
+  <meta property="og:url" content="https://copperridgeanalytics.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --bg: #142129; --bg-deep:#101a20; --panel:#1d3039; --panel-high:#253a44;
+      --text:#f5f4f0; --muted:#bbc8cb; --copper:#cb804c; --copper-hover:#e09b68;
+      --border:#344851; --light:#f6f4ef; --light-ink:#22313a; --light-muted:#53636c;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.65}
+    a{color:var(--copper-hover)}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+    .site-header{background:rgba(16,26,32,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
+    .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+    .logo{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:750;font-size:18px;line-height:1.2;white-space:nowrap}
+    .logo img{width:auto;height:43px;max-width:130px;object-fit:contain}
+    .logo-sub{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--copper-hover);font-weight:700;margin-left:3px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 21px;background:var(--copper);color:#151c20;text-align:center;border:1px solid transparent;border-radius:8px;text-decoration:none;font-size:15px;font-weight:750;cursor:pointer;transition:background .18s,transform .18s}
+    .btn:hover{background:var(--copper-hover);transform:translateY(-1px)}
+    .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--copper-hover);outline-offset:3px}
+    .btn.small{font-size:14px;min-height:42px;padding:9px 16px}
+    .hero{padding:78px 0 82px;background:radial-gradient(ellipse at 88% 23%,rgba(185,105,60,.14),transparent 44%),var(--bg-deep)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+    .eyebrow{color:var(--copper-hover);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:750;margin:0 0 17px}
+    h1{font-size:clamp(36px,4.3vw,60px);line-height:1.09;letter-spacing:-1.8px;margin:0 0 20px;max-width:730px}
+    .hero-promise{font-size:clamp(20px,2vw,26px);font-weight:750;color:var(--copper-hover);line-height:1.3;margin:0 0 17px}
+    .lead{font-size:17px;color:var(--muted);line-height:1.72;margin:0 0 24px;max-width:640px}
+    .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .reassurance{color:#cad7d8;font-size:13px;margin:0}
+    .microcopy{color:#a3b4b9;font-size:13px;margin:0}
+    .video-shell{border:1px solid #47606a;background:linear-gradient(155deg,#253b45,#182931);border-radius:16px;overflow:hidden;box-shadow:0 24px 65px rgba(0,0,0,.24)}
+    .video-title{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #425763;padding:13px 17px;color:#e1e9e9;font-size:13px;font-weight:650}
+    .video-tag{color:var(--copper-hover);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+    .video-frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .video-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:24px;background:radial-gradient(circle at 75% 25%,rgba(203,128,76,.18),transparent 45%),repeating-linear-gradient(0deg,transparent,transparent 43px,rgba(255,255,255,.045) 44px),#1b2f38}
+    .play-icon{width:70px;height:70px;border-radius:50%;border:2px solid var(--copper);display:grid;place-items:center;color:var(--copper-hover);font-size:29px;padding-left:4px;background:rgba(203,128,76,.12)}
+    .video-placeholder strong{font-size:19px;line-height:1.3}
+    .video-placeholder p{color:#bed0d2;font-size:14px;max-width:280px;margin:0}
+    .video-caption{font-size:12px;color:#b1c4c8;padding:12px 17px;margin:0}
+    section{padding:76px 0;border-top:1px solid var(--border)}
+    h2{font-size:clamp(29px,3.1vw,42px);line-height:1.16;letter-spacing:-.7px;margin:0 0 15px}
+    .section-intro{color:var(--muted);font-size:17px;max-width:760px;margin:0 0 35px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:27px}
+    .card h3{font-size:20px;line-height:1.3;margin:0 0 9px}
+    .card p{color:var(--muted);font-size:15px;margin:0}
+    .step{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:28px}
+    .step-num{display:grid;place-items:center;background:rgba(203,128,76,.15);color:var(--copper-hover);font-weight:800;border:1px solid rgba(203,128,76,.35);border-radius:9px;width:42px;height:42px;margin-bottom:20px}
+    .step h3{font-size:21px;line-height:1.23;margin:0 0 12px}
+    .step p{font-size:15px;color:var(--muted);margin:0}
+    .section-action{text-align:center;margin-top:30px}
+    .section-action .reassurance{margin-top:11px}
+    .contrast{background:var(--light);color:var(--light-ink)}
+    .contrast h2{color:var(--light-ink)}
+    .contrast .section-intro{color:var(--light-muted)}
+    .contrast .card{background:#fff;border-color:#dedfdc}
+    .contrast .card h3{color:var(--light-ink)}
+    .contrast .card p{color:var(--light-muted)}
+    .checks{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+    .checks li{padding-left:31px;position:relative;color:var(--muted);font-size:16px}
+    .checks li:before{content:'✓';position:absolute;left:0;top:-2px;color:var(--copper-hover);font-size:21px;font-weight:800}
+    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .demo-preview{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px}
+    .demo-preview .heading{color:var(--copper-hover);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:750;margin:0 0 10px}
+    .fake-bars{height:140px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #667680;padding:10px 0 0;margin:24px 0 16px}
+    .fake-bars span{flex:1;background:linear-gradient(180deg,#d99462,#8e5638);border-radius:5px 5px 0 0;opacity:.9}
+    .muted{color:var(--muted)}
+    .smallnote{font-size:13px;color:var(--muted)}
+    .about-copy{max-width:860px;color:var(--muted);font-size:18px}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+    .contact-grid a{color:var(--copper-hover)}
+    form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:28px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#f4f6f6}
+    input,select,textarea{display:block;width:100%;padding:12px 13px;background:#f8faf9;border:1px solid #d3dbdc;border-radius:7px;color:#1c2b32;font-size:16px}
+    textarea{resize:vertical;min-height:100px}
+    .hidden{display:none}
+    .fine{font-size:13px;color:var(--muted);margin:0}
+    .form-error{color:#ffc0a9;font-size:14px;display:none}
+    footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:13px}
+    footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    footer a{color:var(--copper-hover)}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}.video-shell{max-width:690px}.contact-grid{gap:28px}}
+    @media(max-width:700px){.wrap{width:min(100% - 34px,1180px)}.site-header .wrap{min-height:70px}.site-header .btn{display:none}.logo{font-size:16px}.logo img{height:37px}.hero{padding:54px 0 64px}h1{letter-spacing:-1px}.grid-3,.demo-grid,.contact-grid,.form-row,.checks{grid-template-columns:1fr}section{padding:59px 0}.card,.step{padding:23px}form{padding:20px}.hero-actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Copper Ridge Analytics home">
+      <img src="/assets/logo-mark.png" alt="" width="162" height="43">
+      <span>Copper Ridge <span class="logo-sub">Analytics</span></span>
+    </a>
+    <a class="btn small" href="#contact">Discuss Your Reporting Challenges</a>
+  </div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Manufacturing Data &amp; Operational Insights</p>
+        <h1>Stop Spending Hours Building Reports. Start Using Them to Run Your Business.</h1>
+        <p class="hero-promise">Faster answers. Better decisions. No expensive system overhaul.</p>
+        <p class="lead">Know what's happening across your manufacturing operation. We help turn disconnected production, labor, inventory, and ERP data into reliable reporting that highlights issues sooner and supports better decisions—all using your existing systems.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Discuss Your Reporting Challenges <span aria-hidden="true">→</span></a>
+          <p class="reassurance">✓ Just 15 minutes · No obligation · No sensitive data required</p>
+          <p class="microcopy">Get a clear next step toward better reporting.</p>
+        </div>
+      </div>
+      <div>
+        <div class="video-shell">
+          <div class="video-title"><span>See the Before &amp; After</span><span class="video-tag">Video walkthrough</span></div>
+          <div class="video-frame" id="hero-video-frame">
+            <div class="video-placeholder" id="hero-video-placeholder">
+              <div class="play-icon" aria-hidden="true">▶</div>
+              <strong>From messy exports to clearer answers</strong>
+              <p>A short demonstration of the problem, the process, and the finished management dashboard.</p>
+            </div>
+          </div>
+          <p class="video-caption">Example project using fictional manufacturing data. Real client data is not shown.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how-it-works">
+    <div class="wrap">
+      <h2>From Disconnected Data to Better Decisions in Three Simple Steps.</h2>
+      <p class="section-intro">A focused process designed to work around your operation—not replace your ERP or create another major IT project.</p>
+      <div class="grid-3">
+        <div class="step"><div class="step-num">01</div><h3>Tell Us What's Not Working</h3><p>In a 15-minute conversation, we learn what information is difficult to trust, access, or use—and identify a sensible next step.</p></div>
+        <div class="step"><div class="step-num">02</div><h3>We Build Around Your Existing Systems</h3><p>We agree on a defined project, deliverables, and acceptance tests, then connect, validate, and automate relevant data.</p></div>
+        <div class="step"><div class="step-num">03</div><h3>Get Reliable Answers, Faster</h3><p>Receive refreshable management reporting, visible exceptions, clear definitions, and instructions your team can use.</p></div>
+      </div>
+      <div class="section-action">
+        <a class="btn" href="#contact">Discuss Your Reporting Challenges <span aria-hidden="true">→</span></a>
+        <p class="reassurance">15-minute conversation · No obligation</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problems" class="contrast">
+    <div class="wrap">
+      <h2>Know What’s Happening in Your Factory—Before Small Problems Become Expensive Ones.</h2>
+      <p class="section-intro">The information may already be in your systems. The challenge is bringing it together, checking it, and making it useful before decisions are made.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Know What’s Happening Across Your Operation</h3><p>Get a clear, timely picture of the performance measures that matter most to your business. Identify emerging problems, monitor progress toward your goals, and give management the information needed to take action sooner.</p></div>
+        <div class="card"><h3>Identify Problems Before They Become Expensive</h3><p>Uncover inefficiencies, unexpected variances, and operational trends that deserve attention—so your team can address issues before their impact grows.</p></div>
+        <div class="card"><h3>Make Better Decisions With Data You Can Trust</h3><p>Bring disconnected information together, identify inconsistencies, and establish reliable reporting processes that give management greater confidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="contrast">
+    <div class="wrap">
+      <h2>Better Information Without Replacing the Tools You Already Use.</h2>
+      <p class="section-intro">Our focused reporting and reconciliation projects use existing ERP, CSV, and Excel exports to address problems your management team cares about.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Connect &amp; Organize</h3><p>Consolidate disconnected source files and standardize how recurring production and labor information is prepared.</p></div>
+        <div class="card"><h3>Validate &amp; Reconcile</h3><p>Flag missing records, duplicates, unexpected values, and differences between source systems.</p></div>
+        <div class="card"><h3>Measure &amp; Act</h3><p>Build usable management views for output, labor, jobs, exceptions, and relevant operational KPIs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap demo-grid">
+      <div>
+        <p class="eyebrow">Example of Our Work</p>
+        <h2>See What Reliable Manufacturing Reporting Can Look Like.</h2>
+        <p class="section-intro" style="margin-bottom:16px">Our Stonebrook Precision Components demonstration brings together eight fictional ERP, payroll, production, and shop-floor exports into a refreshable workbook with labor reconciliation, exception reporting, and actionable management findings.</p>
+        <p class="smallnote">Demonstration project built using synthetic data; not a paid client engagement.</p>
+      </div>
+      <div class="demo-preview" aria-label="Illustrative analytics preview">
+        <p class="heading">Stonebrook reporting demonstration</p>
+        <h3 style="font-size:23px;line-height:1.3;margin:0">What needs management attention?</h3>
+        <div class="fake-bars" aria-hidden="true"><span style="height:43%"></span><span style="height:67%"></span><span style="height:50%"></span><span style="height:84%"></span><span style="height:61%"></span><span style="height:94%"></span><span style="height:73%"></span></div>
+        <p class="smallnote">Illustrative graphic only. Replace with a screenshot of your Stonebrook workbook when available.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="contrast">
+    <div class="wrap">
+      <h2>Built on Manufacturing Experience, Not Just Dashboard Software.</h2>
+      <p class="section-intro" style="margin-bottom:0">I'm Jessie Kelly. For approximately six years, I've worked with manufacturing cost accounting, production and labor data, SAP S/4HANA exports, and the operational reports plant leaders use. I started Copper Ridge Analytics to help growing manufacturers make better use of information they already collect—through focused, practical reporting improvements.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Let's Talk</p>
+        <h2>Find Out What's Keeping Your Manufacturing Data From Working Harder.</h2>
+        <p class="section-intro" style="margin-bottom:20px">Tell us what you're trying to understand or improve. We'll use a short conversation to explore the challenge and decide whether a focused reporting project could help.</p>
+        <p class="reassurance">✓ Just 15 minutes · No obligation · No sensitive data required</p>
+        <p class="fine" style="margin-top:23px">Prefer email? <a href="mailto:hello@copperridgeanalytics.com">hello@copperridgeanalytics.com</a></p>
+      </div>
+      <form id="audit-form" method="POST" action="https://api.web3forms.com/submit">
+        <!-- Existing Web3Forms configuration retained from the original site. -->
+        <input type="hidden" name="access_key" value="bebcda79-d62a-446e-bc36-83998ad84f0d">
+        <input type="hidden" name="subject" value="New reporting conversation request - Copper Ridge Analytics">
+        <input type="hidden" name="from_name" value="Copper Ridge website">
+        <input type="hidden" name="redirect" value="https://www.copperridgeanalytics.com/thanks.html">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="form-row">
+          <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="company">Company</label><input id="company" name="company" required autocomplete="organization"></div>
+          <div><label for="role">Your role</label><input id="role" name="role" placeholder="Controller, plant manager, owner…"></div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="employees">Employees (optional)</label>
+            <select id="employees" name="employees"><option value="">Select…</option><option>Under 20</option><option>20–50</option><option>51–100</option><option>101–200</option><option>200+</option></select>
+          </div>
+          <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div><label for="pain">What information or reporting challenge would you like to solve?</label><textarea id="pain" name="pain" placeholder="For example: We struggle to reconcile labor hours to work orders, or can't see production issues until month-end."></textarea></div>
+        <button class="btn" type="submit" id="audit-submit">Request a 15-Minute Conversation <span aria-hidden="true">→</span></button>
+        <p class="form-error" id="form-error" role="alert">Something went wrong. Please email hello@copperridgeanalytics.com instead.</p>
+        <p class="fine">We use your information only to respond to your inquiry. No newsletters or list selling.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--text)">Copper Ridge Analytics</strong><br>© 2026 Copper Ridge Analytics · Utah County, Utah</div>
+    <a href="mailto:hello@copperridgeanalytics.com">hello@copperridgeanalytics.com</a>
+  </div>
+</footer>
+<script>
+  /* LOOM VIDEO: After publishing your Loom recording, copy its embed URL below.
+     Example: https://www.loom.com/embed/VIDEO_ID
+     Leave blank to show the polished video placeholder. */
+  const LOOM_EMBED_URL = "";
+
+  (function () {
+    const frame = document.getElementById('hero-video-frame');
+    if (frame && LOOM_EMBED_URL) {
+      try {
+        const url = new URL(LOOM_EMBED_URL);
+        if (url.protocol === 'https:' && (url.hostname === 'www.loom.com' || url.hostname === 'loom.com') && url.pathname.startsWith('/embed/')) {
+          const iframe = document.createElement('iframe');
+          iframe.src = url.href;
+          iframe.title = 'Copper Ridge Analytics before and after reporting demonstration';
+          iframe.setAttribute('allow', 'fullscreen; picture-in-picture');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.loading = 'lazy';
+          frame.replaceChildren(iframe);
+        }
+      } catch (e) { /* Keep placeholder when URL is invalid. */ }
+    }
+  })();
+
+  // Preserve the existing Web3Forms submission flow and thank-you redirect.
+  (function () {
+    const form = document.getElementById('audit-form');
+    if (!form || !window.fetch) return;
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const button = document.getElementById('audit-submit');
+      const error = document.getElementById('form-error');
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      error.style.display = 'none';
+      fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+        .then(function (response) { if (!response.ok) throw new Error('Submission failed'); return response.json(); })
+        .then(function (data) {
+          if (data.success) window.location.href = '/thanks.html';
+          else throw new Error(data.message || 'Submission failed');
+        })
+        .catch(function () {
+          button.disabled = false;
+          button.textContent = 'Request a 15-Minute Conversation →';
+          error.style.display = 'block';
+        });
+    });
+  })();
+</script>
+</body>
+</html>
