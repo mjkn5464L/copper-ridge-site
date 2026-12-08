@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Ridge Analytics | Automated Reporting for Manufacturers</title>
+<meta name="description" content="Copper Ridge Analytics automates the weekly labor, production and payroll reports that small and midsize manufacturers still build by hand, using the ERP and Excel exports you already have.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="Copper Ridge Analytics | Automated Reporting for Manufacturers">
+<meta property="og:description" content="Stop losing a day every week to the production report. Automated labor, production and payroll reporting from the exports you already have.">
+<meta property="og:image" content="https://copperridgeanalytics.com/assets/og-image.png">
+<meta property="og:url" content="https://copperridgeanalytics.com/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#1d2228; --muted:#5b6470; --line:#e3e0da; --bg:#faf8f5; --card:#ffffff;
+    --copper:#b8682f; --copper-dark:#8f4e20; --slate:#2b3440;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--copper-dark)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{padding:18px 0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:var(--slate);text-decoration:none}
+  .logo img{height:42px;width:auto;display:block}
+  .logo{font-size:18px}
+  .logo-sub{color:var(--copper);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-left:2px}
+  .footer-logo{height:64px;width:auto;display:block;margin-bottom:8px}
+  .btn{display:inline-block;background:var(--copper);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--copper-dark)}
+  .btn.small{padding:9px 14px;font-size:15px}
+  .hero{padding:72px 22px 56px}
+  .eyebrow{color:var(--copper-dark);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1.2px;margin-bottom:14px}
+  h1{font-size:clamp(32px,5vw,50px);line-height:1.12;color:var(--slate);max-width:820px;margin-bottom:20px}
+  .lead{font-size:20px;color:var(--muted);max-width:700px;margin-bottom:30px}
+  .hero-note{margin-top:14px;font-size:14px;color:var(--muted)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,34px);color:var(--slate);margin-bottom:12px;line-height:1.2}
+  .sub{color:var(--muted);max-width:680px;margin-bottom:32px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card h3{font-size:18px;color:var(--slate);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:16px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#f3e6dc;color:var(--copper-dark);font-weight:700;font-size:15px;margin-bottom:12px}
+  ul.checks{list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  ul.checks li{padding-left:28px;position:relative}
+  ul.checks li:before{content:"";position:absolute;left:4px;top:9px;width:12px;height:7px;border-left:2.5px solid var(--copper);border-bottom:2.5px solid var(--copper);transform:rotate(-45deg)}
+  .offer{background:var(--slate);color:#eef1f4;border-radius:14px;padding:34px}
+  .offer h2{color:#fff}
+  .offer p{color:#c9d0d8}
+  .offer .price{font-size:30px;font-weight:700;color:#fff;margin:10px 0 4px}
+  .offer ul{margin:18px 0 0 20px;color:#dfe4ea}
+  .offer ul li{margin-bottom:6px}
+  .pill{display:inline-block;background:#3a4553;color:#f0c9a8;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+  .demo{display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
+  .demo-box{background:var(--card);border:1px dashed var(--copper);border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:20px;font-size:15px}
+  .label{font-size:13px;color:var(--muted);font-style:italic;margin-top:10px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:14px}
+  .row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  label{font-size:14px;font-weight:600;color:var(--slate);display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfcac2;border-radius:8px;font:inherit;font-size:16px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid #e8c3a4;border-color:var(--copper)}
+  textarea{min-height:96px;resize:vertical}
+  .hidden{display:none}
+  .fine{font-size:13px;color:var(--muted)}
+  .contact-grid{display:grid;gap:32px;grid-template-columns:1fr 1.2fr;align-items:start}
+  footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:760px){
+    .demo,.contact-grid,.row{grid-template-columns:1fr}
+    .hero{padding:48px 22px 40px}
+    header .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <img src="/assets/logo-mark.png" alt="" width="162" height="42">
+      <span>Copper Ridge <span class="logo-sub">Analytics</span></span>
+    </a>
+    <a class="btn small" href="#audit">Get a free reporting audit</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Reporting automation for manufacturers</p>
+    <h1>Stop losing a day every week to the production report.</h1>
+    <p class="lead">We turn the ERP and Excel exports you already have into a weekly labor, production and payroll report that updates in minutes. Exceptions get flagged automatically, and payroll hours tie back to the shop floor. You don't need any new software.</p>
+    <a class="btn" href="#audit">Book a free 30-minute Reporting Time Audit</a>
+    <p class="hero-note">For manufacturers with 20–200 employees. Based in Utah County.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Sound familiar?</h2>
+      <p class="sub">Most small and midsize plants don't need a new system. They need the data they already have to agree with itself.</p>
+      <div class="grid">
+        <div class="card"><h3>The report takes all day</h3><p>Someone exports from the ERP, pastes into a spreadsheet, fixes the formulas and rebuilds the same report every week.</p></div>
+        <div class="card"><h3>The numbers don't tie</h3><p>Payroll hours, timeclock hours and labor booked to work orders never quite match, and nobody knows which one is right.</p></div>
+        <div class="card"><h3>Problems show up too late</h3><p>Scrap, overtime and slow work orders only surface at month-end, after the margin is already gone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What you get</h2>
+      <p class="sub">A fixed-scope project built around one report you already depend on. You'll know the price and the acceptance criteria before we start.</p>
+      <ul class="checks">
+        <li>Your ERP, CSV and Excel exports consolidated automatically</li>
+        <li>Data validation with a clear exception report</li>
+        <li>Payroll-to-shop-floor hours reconciliation</li>
+        <li>A management view of labor, production, work orders and scrap</li>
+        <li>One-click refresh when new data arrives</li>
+        <li>Documented business rules, refresh instructions and a handoff session</li>
+      </ul>
+      <p class="fine" style="margin-top:18px">Built in Excel and Power Query, so it runs on the tools your team already uses.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="grid" style="margin-top:24px">
+        <div class="card"><span class="num">1</span><h3>Free Reporting Time Audit</h3><p>A 30-minute call where we walk through how your report gets built today. You get a one-page summary of the hours it takes and where errors creep in, whether or not you hire us.</p></div>
+        <div class="card"><span class="num">2</span><h3>Fixed-scope build</h3><p>We agree on scope, price and acceptance tests up front, then build from a copy of your exports. Most projects take 2–3 weeks.</p></div>
+        <div class="card"><span class="num">3</span><h3>Test, hand off, done</h3><p>We test it against your real numbers, walk your team through the refresh and include one revision round. There are no open-ended retainers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="offer">
+        <span class="pill">Founding client program · limited to 3 manufacturers</span>
+        <h2>Founding client pricing</h2>
+        <p>Copper Ridge Analytics is new, and we're looking for our first three Utah manufacturing clients. In return for a short case study and permission to use you as a reference, founding clients get:</p>
+        <ul>
+          <li>Reduced founding pricing on a full reporting automation project</li>
+          <li>A written time-savings target agreed before we start</li>
+          <li>A refund if the accepted report doesn't hit that target</li>
+        </ul>
+        <div style="margin-top:22px"><a class="btn" href="#audit">Apply with a free audit</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap demo">
+      <div>
+        <h2>See a sample build</h2>
+        <p class="sub" style="margin-bottom:14px">A walkthrough of a sample project built for a fictional 44-person precision components shop. It takes eight messy, contradictory exports and turns them into a reconciled, self-refreshing management report.</p>
+        <p class="label">This is a demonstration built on synthetic data. It is not client work.</p>
+      </div>
+      <div class="demo-box">
+        <!-- Replace this box with your Loom embed:
+             <iframe src="https://www.loom.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen style="width:100%;height:100%;border-radius:12px"></iframe> -->
+        4-minute sample walkthrough<br>(video coming soon)
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Who's behind Copper Ridge</h2>
+      <p class="sub" style="margin-bottom:0">I'm [Your Name]. I spent six years inside a large food manufacturer's production, labor and payroll data, working daily with SAP S/4HANA exports, Power Query and the reports plant leaders actually use. I started Copper Ridge to give smaller manufacturers the same reliable reporting without the big-company price tag or a new ERP.</p>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Book your free Reporting Time Audit</h2>
+        <p class="sub">Tell us a little about the report that eats the most time. We'll reply within one business day to set up a 30-minute call.</p>
+        <p class="fine">Prefer email? <a href="mailto:hello@copperridgeanalytics.com">hello@copperridgeanalytics.com</a></p>
+      </div>
+
+      <form id="audit-form" method="POST" action="https://api.web3forms.com/submit">
+        <!-- Paste your free Web3Forms access key below (get it at web3forms.com) -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+        <input type="hidden" name="subject" value="New audit request - Copper Ridge Analytics">
+        <input type="hidden" name="from_name" value="Copper Ridge website">
+        <input type="hidden" name="redirect" value="https://www.copperridgeanalytics.com/thanks.html">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="row">
+          <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="row">
+          <div><label for="company">Company</label><input id="company" name="company" required autocomplete="organization"></div>
+          <div><label for="role">Your role</label><input id="role" name="role" placeholder="Controller, plant manager, owner…"></div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="employees">Employees</label>
+            <select id="employees" name="employees">
+              <option value="">Select…</option>
+              <option>Under 20</option><option>20–50</option><option>51–100</option><option>101–200</option><option>200+</option>
+            </select>
+          </div>
+          <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div>
+          <label for="pain">Which report takes the most time, and roughly how many hours a week?</label>
+          <textarea id="pain" name="pain" placeholder="e.g. Weekly labor & production report, about 6 hours. Payroll hours never match the floor."></textarea>
+        </div>
+        <button class="btn" type="submit" id="audit-submit">Request my free audit</button>
+        <p class="fine" id="form-error" style="display:none;color:#a33">Something went wrong. Please email hello@copperridgeanalytics.com instead.</p>
+        <p class="fine">We only use your information to respond to this request. No newsletters, no list selling.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img class="footer-logo" src="/assets/logo-full.png" alt="Copper Ridge Analytics"><span>© 2026 Copper Ridge Analytics · Utah County, Utah</span></div>
+    <a href="mailto:hello@copperridgeanalytics.com">hello@copperridgeanalytics.com</a>
+  </div>
+</footer>
+
+<script>
+  // Submit in the background, then send the visitor to our own thank-you page.
+  // If JavaScript is off, the form still posts normally.
+  (function(){
+    var form=document.getElementById('audit-form');
+    if(!form||!window.fetch) return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=document.getElementById('audit-submit'), err=document.getElementById('form-error');
+      btn.disabled=true; btn.textContent='Sending…'; err.style.display='none';
+      fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d.success){ window.location.href='/thanks.html'; }
+          else { throw new Error(d.message||'failed'); }
+        })
+        .catch(function(){
+          btn.disabled=false; btn.textContent='Request my free audit'; err.style.display='block';
+        });
+    });
+  })();
+</script>
+
+</body>
+</html>
